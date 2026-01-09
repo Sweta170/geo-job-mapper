@@ -71,3 +71,23 @@ src/
   },
 ])
 ```
+
+🌍 Geo Job Mapper
+Geo Job Mapper is a modern web-based GIS application that lets you draw, manage, and export spatial features directly on an interactive OpenStreetMap. Built with React, TypeScript, and Leaflet, it’s designed for anyone who needs to visualize, annotate, or export geospatial data—no desktop GIS software required.
+
+🚀 Features
+Interactive Map: Pan and zoom on a live OpenStreetMap background.
+Custom Drawing Tools: Draw polygons, rectangles, circles, and lines with a simple click.
+Spatial Constraints: Prevents invalid overlaps and enclosures using advanced spatial logic (Turf.js).
+State Management: All features are managed globally for a seamless experience.
+GeoJSON Export: Download your drawn features as a valid GeoJSON file for use in other GIS tools.
+Responsive UI: Works great on both desktop and mobile devices.
+Material UI Feedback: Get instant feedback on your actions with stylish notifications.
+Open Source & Extensible: Built with React 19, TypeScript, Vite, Zustand, MUI, Turf.js, and Leaflet.
+Production Ready: Easily deployable to Vercel, Netlify, or GitHub Pages.
+🎯 Use Cases
+Visualizing job locations or service areas
+Urban planning and zoning
+Field data collection
+Educational mapping projects
+Any scenario where you need to draw and export map features
