@@ -25,8 +25,13 @@ export function checkPolygonOverlap(newFeature: Feature, existingFeatures: Featu
     }
     if (turf.booleanOverlap(newPoly, existingPoly)) {
       overlap = true;
-      // Subtract overlap
-      const diff = turf.difference(turf.feature(diffGeom), turf.feature(existingPoly));
+      // Subtract overlap (Turf v7: difference(poly1, poly2))
+      const diff = turf.difference(
+        turf.featureCollection([
+          turf.feature(diffGeom),
+          turf.feature(existingPoly)
+        ])
+      );
       diffGeom = (diff && diff.geometry) ? diff.geometry : diffGeom;
     }
   }

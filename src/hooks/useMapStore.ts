@@ -1,6 +1,4 @@
-import type { MapFeature, MapFeatureCollection, ShapeType } from '../types/map';
-import { v4 as uuidv4 } from 'uuid';
-import shapeLimits from '../config/shapeLimits';
+import type { MapFeature, ShapeType } from '../types/map';
 import { create } from 'zustand';
 
 interface MapState {
