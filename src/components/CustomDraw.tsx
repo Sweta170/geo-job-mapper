@@ -2,10 +2,15 @@
 // CustomDraw uses native Leaflet and Leaflet.draw for drawing tools.
 // No react-leaflet-draw or unsupported imports are used.
 import { useEffect } from 'react';
+import { useMap } from 'react-leaflet';
 import L, { Map as LeafletMap } from 'leaflet';
+import 'leaflet-draw';
+// Patch global L for leaflet-draw (for Vite/ESM)
+if (typeof window !== 'undefined' && !(L as any).Draw && (window as any).L && (window as any).L.Draw) {
+  (L as any).Draw = (window as any).L.Draw;
+}
 
 interface CustomDrawProps {
-  map: LeafletMap | null;
   onDraw: (layer: L.Layer, type: string) => void;
 }
 
@@ -14,10 +19,14 @@ interface CustomDrawProps {
  * Calls onDraw when a shape is completed.
  */
 
-export default function CustomDraw({ map, onDraw }: CustomDrawProps) {
+export default function CustomDraw({ onDraw }: CustomDrawProps) {
 
+  const map = useMap();
   useEffect(() => {
     if (!map) return;
+    // Debug: log the map instance and L.Draw
+    console.log('CustomDraw map:', map);
+    console.log('L.Draw:', (L as any).Draw);
     const drawnItems = new L.FeatureGroup();
     map.addLayer(drawnItems);
 

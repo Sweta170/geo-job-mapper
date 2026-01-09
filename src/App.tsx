@@ -1,8 +1,13 @@
 
-import { MapContainer, TileLayer } from 'react-leaflet';
-import 'leaflet-draw/dist/leaflet.draw.css';
-import 'leaflet-draw';
 import 'leaflet/dist/leaflet.css';
+import 'leaflet-draw/dist/leaflet.draw.css';
+import L from 'leaflet';
+import 'leaflet-draw';
+// Patch global L for leaflet-draw (for Vite/ESM)
+if (typeof window !== 'undefined' && !(L as any).Draw && (window as any).L && (window as any).L.Draw) {
+  (L as any).Draw = (window as any).L.Draw;
+}
+import { MapContainer, TileLayer } from 'react-leaflet';
 import CustomDraw from './components/CustomDraw';
 import { useMapStore } from './hooks/useMapStore';
 import { v4 as uuidv4 } from 'uuid';
@@ -15,20 +20,13 @@ import './App.css';
 
 
 
-import { useState, useRef, useEffect } from 'react';
+import { useState } from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import MuiAlert from '@mui/material/Alert';
 
 function App() {
   const [snackbar, setSnackbar] = useState<{ open: boolean; message: string; severity: 'success' | 'error' }>({ open: false, message: '', severity: 'success' });
   const [leafletMap, setLeafletMap] = useState<any>(null);
-  const mapRef = useRef<any>(null);
-
-  useEffect(() => {
-    if (mapRef.current && !leafletMap) {
-      setLeafletMap(mapRef.current);
-    }
-  }, [mapRef, leafletMap]);
   const features = useMapStore((s) => s.features);
   const addFeature = useMapStore((s) => s.addFeature);
   // ...existing code...
@@ -125,18 +123,15 @@ function App() {
         center={[51.505, -0.09]}
         zoom={13}
         style={{ height: '100vh', width: '100vw' }}
-        ref={mapRef}
+        whenCreated={setLeafletMap}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        {leafletMap && (
-          <CustomDraw
-            map={leafletMap}
-            onDraw={(layer, type) => handleCreated({ layerType: type, layer })}
-          />
-        )}
+        <CustomDraw
+          onDraw={(layer, type) => handleCreated({ layerType: type, layer })}
+        />
       </MapContainer>
     </>
   );
